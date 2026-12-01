@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.query_builder import DocType
 from global_petroleum_customizations.overrides.global_petroleum_utils import validate_tank_lease_warehouse
+from global_petroleum_customizations.overrides.global_petroleum_utils import get_settings
 
 
 def validate_warehouse(doc, method):
@@ -77,3 +78,54 @@ def get_delivery_notes_for_transporter(supplier, from_date=None, to_date=None):
 		fields=["name", "posting_date", "cost_center"],
 		order_by="posting_date desc",
 	)
+
+@frappe.whitelist()
+def get_sales_invoice_for_sales_person(sales_person, from_date=None, to_date=None):
+    if not sales_person:
+        return []
+
+    settings = get_settings("EGP Settings")
+    commission_item = (settings and settings.commission_item) or "Commission"
+
+    sales_team_entries = frappe.get_all(
+        "Sales Team",
+        filters={
+            "sales_person": sales_person,
+            "parenttype": "Sales Invoice",
+            "parentfield": "sales_team",
+            "docstatus": 1,
+        },
+        fields=["parent"],
+        distinct=True,
+    )
+
+    invoice_names = [row.parent for row in sales_team_entries]
+    if not invoice_names:
+        return []
+
+    invoice_filters = {
+        "name": ["in", invoice_names],
+        "docstatus": 1,
+    }
+
+    if from_date and to_date:
+        invoice_filters["posting_date"] = ["between", [from_date, to_date]]
+    elif from_date:
+        invoice_filters["posting_date"] = [">=", from_date]
+    elif to_date:
+        invoice_filters["posting_date"] = ["<=", to_date]
+
+    invoices = frappe.get_all(
+        "Sales Invoice",
+        filters=invoice_filters,
+        fields=["name", "posting_date", "cost_center", "total_qty"],
+        order_by="posting_date desc",
+    )
+
+    if not invoices:
+     return []
+	
+    for inv in invoices:
+        inv["commission_item"] = commission_item
+
+    return invoices

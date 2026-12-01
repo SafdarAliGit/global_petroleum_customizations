@@ -56,3 +56,6 @@ def validate_tank_lease_warehouse(warehouse, item_code, transaction_date):
 
 	# 	if warehouse.disabled:
 	# 		frappe.throw(_("Warehouse is Disabled, cannot move {0} to this warehouse").format(item_code))
+
+def get_settings(doctype):
+    return frappe.get_single(doctype)
