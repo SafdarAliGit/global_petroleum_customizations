@@ -13,6 +13,12 @@ def install():
 			{"fieldname": "statement_balance", "fieldtype": "Currency", "label": "Statement Balance", "options": "account_currency", "insert_after": "balance_column_break_2"},
 			{"fieldname": "balance_column_break_3", "fieldtype": "Column Break", "insert_after": "statement_balance"},
 			{"fieldname": "difference", "fieldtype": "Currency", "label": "Difference", "read_only": 1, "options": "account_currency", "insert_after": "balance_column_break_3"},
+			{"fieldname": "balance_column_break_4", "fieldtype": "Column Break", "insert_after": "difference"},
+			{"fieldname": "dr", "fieldtype": "Currency", "label": "Dr", "read_only": 1, "options": "account_currency", "insert_after": "balance_column_break_4"},
+			{"fieldname": "balance_column_break_5", "fieldtype": "Column Break", "insert_after": "dr"},
+			{"fieldname": "cr", "fieldtype": "Currency", "label": "Cr", "read_only": 1, "options": "account_currency", "insert_after": "balance_column_break_5"},
+			{"fieldname": "balance_column_break_6", "fieldtype": "Column Break", "insert_after": "cr"},
+			{"fieldname": "amt", "fieldtype": "Currency", "label": "Amt", "options": "account_currency", "insert_after": "balance_column_break_6"},
 		]
 	}
 	create_custom_fields(fields, update=True)
@@ -26,6 +32,9 @@ def uninstall():
 		"balance_section", "balance_to_date", "balance_column_break_1",
 		"balance", "balance_column_break_2", "statement_balance",
 		"balance_column_break_3", "difference",
+		"balance_column_break_4", "dr",
+		"balance_column_break_5", "cr",
+		"balance_column_break_6", "amt",
 	]:
 		name = f"Bank Clearance-{fname}"
 		if frappe.db.exists("Custom Field", name):
