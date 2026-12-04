@@ -13,7 +13,8 @@ doctype_js = {
     "Delivery Note" : "public/js/delivery_note.js",
     "Stock Entry" : "public/js/stock_entry.js",
     "Journal Entry" : "public/js/journal_entry.js",
-    "Payment Reconciliation" : "public/js/payment_reconciliation.js"
+    "Payment Reconciliation" : "public/js/payment_reconciliation.js",
+    "Bank Clearance" : "public/js/bank_clearance.js"
     }
 
 website_context = {
