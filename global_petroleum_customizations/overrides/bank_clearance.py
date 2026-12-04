@@ -1,5 +1,6 @@
 import frappe
-from frappe.utils import flt, get_balance_on, getdate, nowdate
+from erpnext.accounts.utils import get_balance_on
+from frappe.utils import flt, getdate, nowdate
 
 
 @frappe.whitelist()
