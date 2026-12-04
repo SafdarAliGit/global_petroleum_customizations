@@ -32,6 +32,10 @@ override_doctype_class = {
 	"Stock Entry": "global_petroleum_customizations.overrides.stock_entry.CustomStockEntry"
 }
 
+after_migrate = [
+	"global_petroleum_customizations.overrides._install_bc_fields.install",
+]
+
 doc_events = {
 	"Purchase Invoice": {
 		"validate": [
