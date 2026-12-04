@@ -48,6 +48,6 @@ function refresh_balance(frm) {
 }
 
 function recalc_difference(frm) {
-	const diff = Math.abs(flt(frm.doc.balance) - flt(frm.doc.statement_balance));
+	const diff = flt(frm.doc.balance) - flt(frm.doc.statement_balance);
 	frm.set_value("difference", diff);
 }
